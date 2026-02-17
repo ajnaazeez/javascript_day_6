@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dark Mode Toggle Single Button</title>
+  <style>
+    body {
+      background: white;
+      color: black;
+      text-align: center;
+      padding: 2rem;
+      
+    }
+    .dark {
+      background: black;
+      color: white;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2> Dark Mode Toggle</h2>
+  <button id="toggleBtn">Switch to Dark Mode</button>
+  <p id="status">Current mode: Light</p>
+
+  <script>
+    const body = document.querySelector("body");
+    const toggleBtn = document.querySelector("#toggleBtn");
+    const status = document.querySelector("#status");
+
+    toggleBtn.onclick = function() {
+      body.classList.toggle("dark"); 
+
+      if (body.classList.contains("dark")) {
+        status.innerText = "Current mode: Dark";
+        toggleBtn.innerText = "Switch to Light Mode";
+      } else {
+        status.innerText = "Current mode: Light";
+        toggleBtn.innerText = "Switch to Dark Mode";  
+      }
+    };
+  </script>
+</body>
+</html>
